@@ -1,0 +1,17 @@
+{
+  "calendar_name": "LETSNAVI Company",
+  "timezone": "America/Chicago",
+  "description": "Company-wide staff dates. Public ICS subscribe for Google Calendar and Outlook — no paid OAuth. Private TEAM meetings stay on the HQ Calendar module.",
+  "feed_path": "/company-calendar.ics",
+  "events": [
+    {
+      "id": "company-dashboard-check-2026-11-24",
+      "title": "Please employees check your dashboard.",
+      "day": "2026-11-24",
+      "all_day": true,
+      "scope": "company",
+      "version": 1,
+      "status": "active"
+    }
+  ]
+}

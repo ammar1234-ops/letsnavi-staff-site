@@ -1,0 +1,78 @@
+<!doctype html>
+<!-- LetsNavi staff workspace. Static shell: it holds no staff records; the API decides every permission. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="dark light">
+<title>LetsNavi Staff</title>
+<link rel="icon" href="/assets/navi-mark.png">
+<script src="/staff/js/theme.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="/staff/app.css">
+<script src="/calendar-time.js" defer></script>
+<script src="/marketing-qr.js" defer></script>
+<script type="module" src="/staff/js/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div id="status" class="sr-only" role="status" aria-live="polite"></div>
+
+<section id="signin" class="signin" aria-labelledby="signinTitle" hidden>
+  <div class="signin-card">
+    <img src="/assets/navi-mark.png" alt="" width="48" height="48" class="signin-mark">
+    <h1 id="signinTitle">LetsNavi Staff</h1>
+    <p class="muted">Sign in with your LetsNavi email or phone and password.</p>
+    <form id="signinForm" novalidate>
+      <label for="identifier">Email or phone</label>
+      <input id="identifier" name="identifier" autocomplete="username" required>
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+      <button type="submit" class="btn primary wide" id="signinButton">Sign in</button>
+    </form>
+    <p id="signinMessage" class="form-message" aria-live="polite"></p>
+    <p id="forgotRow"><button type="button" class="link-btn" id="forgotButton">Forgot your password?</button></p>
+    <div id="resetPanel" hidden>
+      <h2 id="resetTitle" tabindex="-1">Reset your password</h2>
+      <form id="resetAsk" novalidate>
+        <p class="muted small">Enter the email on your LetsNavi account and we will email you a code.</p>
+        <label for="resetEmail">Email</label>
+        <input id="resetEmail" name="email" type="email" autocomplete="email" required>
+        <button type="submit" class="btn primary wide">Email me a code</button>
+      </form>
+      <form id="resetSet" novalidate hidden>
+        <label for="resetCode">Code from the email</label>
+        <input id="resetCode" name="code" inputmode="numeric" autocomplete="one-time-code" required>
+        <label for="resetPassword">New password (at least 8 characters)</label>
+        <input id="resetPassword" name="new_password" type="password" autocomplete="new-password" required>
+        <button type="submit" class="btn primary wide">Set new password</button>
+      </form>
+      <p id="resetMessage" class="form-message" aria-live="polite"></p>
+      <p><button type="button" class="link-btn" id="resetBack">Back to sign in</button></p>
+    </div>
+  </div>
+</section>
+
+<div id="shell" class="shell" hidden>
+  <header class="topbar">
+    <h1 id="pageTitle" tabindex="-1">Today</h1>
+    <div class="top-actions">
+      <button type="button" class="icon-btn" id="searchButton" aria-label="Search people and tasks"></button>
+      <button type="button" class="icon-btn bell" id="bellButton" aria-label="Notifications"><span class="count" id="bellCount" hidden></span></button>
+      <button type="button" class="icon-btn plane" id="planeButton" aria-label="Messages"><span class="count" id="planeCount" hidden></span></button>
+    </div>
+  </header>
+  <main id="main" class="main" tabindex="-1">
+    <section id="tab-today" class="tab-panel" aria-labelledby="pageTitle"></section>
+    <section id="tab-board" class="tab-panel" aria-labelledby="pageTitle" hidden></section>
+    <section id="tab-messages" class="tab-panel" aria-labelledby="pageTitle" hidden></section>
+    <section id="tab-calendar" class="tab-panel" aria-labelledby="pageTitle" hidden></section>
+    <section id="tab-more" class="tab-panel" aria-labelledby="pageTitle" hidden></section>
+  </main>
+  <nav class="tabs" aria-label="Sections" id="tabs"></nav>
+</div>
+<p id="bootMessage" class="boot">Loading LetsNavi Staff…</p>
+<noscript><p class="boot">LetsNavi Staff needs JavaScript turned on.</p></noscript>
+</body>
+</html>
