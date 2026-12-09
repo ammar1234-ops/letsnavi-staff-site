@@ -123,7 +123,19 @@ function openMarketing() {
           : h('p', {class: 'muted'}, 'A printable QR code is not ready for this link yet. Share the link instead.'),
         h('div', {class: 'metrics'}, metric('Code signups', c.confirmed_signups), metric('Link or QR signups', c.link_signups), metric('Returning visitors', c.returning_visitors)));
     });
-    return [h('p', {class: 'muted'}, data.scope === 'own' ? 'Your own campaign.' : 'Every campaign. Team codes count for their campus pool.'), ...cards,
+    const appStore = 'https://apps.apple.com/us/app/letsnavi/id6834323303';
+    const qrBase = '/assets/qr/letsnavi-app-store';
+    const downloadKit = h('section', {class: 'card'},
+      h('h3', {}, 'App Store download kit'),
+      h('p', {}, 'iOS distribution was released December 9, 2026 (Central Time). Apple is processing storefront availability.'),
+      h('figure', {class: 'qr'},
+        h('img', {src: `${qrBase}.svg`, alt: 'LetsNavi download QR code for the App Store', width: 180, height: 180}),
+        h('figcaption', {}, 'Scan to open the App Store. Keep the white border for print.')),
+      h('div', {class: 'row-actions wrap'},
+        h('a', {class: 'btn ghost', href: appStore, target: '_blank', rel: 'noopener noreferrer'}, 'Open App Store listing'),
+        h('a', {class: 'btn ghost', href: `${qrBase}.png`, download: 'letsnavi-app-store.png'}, 'Download PNG'),
+        h('a', {class: 'btn ghost', href: `${qrBase}.svg`, download: 'letsnavi-app-store.svg'}, 'Download SVG (print)')));
+    return [downloadKit, h('h3', {}, 'Campaign attribution'), h('p', {class: 'muted'}, data.scope === 'own' ? 'Your own campaign.' : 'Every campaign. Team codes count for their campus pool.'), ...cards,
       h('p', {class: 'hint'}, data.coverage),
       sops ? h('section', {class: 'card'}, h('h3', {}, 'Marketing SOPs'), (sops.items || []).length ? sops.items.map(s => h('details', {class: 'sop'}, h('summary', {}, s.title), h('p', {class: 'details'}, s.body))) : h('p', {class: 'muted'}, 'No SOPs yet.')) : null];
   });
